@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalia Barrantes Figueroa — Biomedical Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2545;
+    --ink-soft:#3A5070;
+    --paper:#F4F6F8;
+    --paper-alt:#E8ECEF;
+    --line:#0B2545;
+    --accent:#13C4D9;
+    --accent-soft:#D9F4F7;
+    --white:#ffffff;
+    --max:1160px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  /* ===== Skip link ===== */
+  .skip-link{
+    position:absolute;left:-9999px;top:0;
+    background:var(--ink);color:var(--white);padding:10px 16px;z-index:200;
+  }
+  .skip-link:focus{left:10px;top:10px;}
+
+  /* ===== Layout helpers ===== */
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* ===== Header / Nav ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(244,246,248,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(11,37,69,0.08);
+  }
+  .nav{
+    max-width:var(--max);margin:0 auto;padding:18px 28px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .nav .logo{
+    font-weight:700;font-size:1.05rem;letter-spacing:0.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .nav .logo .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;color:var(--ink-soft);
+    border:1px solid var(--ink-soft);
+    padding:2px 6px;border-radius:3px;
+    letter-spacing:0.05em;
+  }
+  .nav ul{display:flex;gap:32px;list-style:none;}
+  .nav a{
+    text-decoration:none;font-size:0.9rem;font-weight:500;
+    color:var(--ink-soft);
+    position:relative;padding-bottom:4px;
+    transition:color 0.2s;
+  }
+  .nav a:hover, .nav a:focus-visible{color:var(--ink);}
+  .nav a::after{
+    content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;
+    background:var(--accent);transition:width 0.25s ease;
+  }
+  .nav a:hover::after, .nav a:focus-visible::after{width:100%;}
+  .nav-toggle{display:none;}
+
+  /* ===== Hero ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:100px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;color:var(--accent);
+    letter-spacing:0.18em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+    opacity:0;animation:fadeUp 0.7s ease forwards;
+    animation-delay:0.1s;
+  }
+  .eyebrow::before{
+    content:'';display:inline-block;width:28px;height:1px;background:var(--accent);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.6rem);
+    font-weight:700;line-height:1.05;margin-bottom:22px;
+    opacity:0;animation:fadeUp 0.7s ease forwards;animation-delay:0.25s;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero p.lead{
+    font-size:1.08rem;color:var(--ink-soft);max-width:540px;margin-bottom:34px;
+    opacity:0;animation:fadeUp 0.7s ease forwards;animation-delay:0.4s;
+  }
+  .hero-cta{
+    display:flex;gap:16px;flex-wrap:wrap;
+    opacity:0;animation:fadeUp 0.7s ease forwards;animation-delay:0.55s;
+  }
+  .btn{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:0.92rem;
+    padding:14px 28px;border-radius:2px;
+    text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    border:1.5px solid var(--ink);
+  }
+  .btn-primary{
+    background:var(--ink);color:var(--white);
+  }
+  .btn-primary:hover{
+    background:var(--accent);border-color:var(--accent);color:var(--ink);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px -8px rgba(19,196,217,0.6);
+  }
+  .btn-secondary{
+    background:transparent;color:var(--ink);
+  }
+  .btn-secondary:hover{
+    background:var(--ink);color:var(--white);
+    transform:translateY(-2px);
+  }
+
+  /* ===== Hero diagram (signature element) ===== */
+  .hero-diagram{
+    position:relative;aspect-ratio:1/1.05;
+    opacity:0;animation:fadeIn 1s ease forwards;animation-delay:0.5s;
+  }
+  .hero-diagram svg{width:100%;height:100%;}
+
+  .profile-photo-frame{
+    position:absolute;
+    top:50%;left:50%;transform:translate(-50%,-50%);
+    width:min(58%,240px);aspect-ratio:1/1;
+    border-radius:50%;padding:5px;
+    background:linear-gradient(135deg,var(--accent),var(--ink));
+    box-shadow:0 22px 46px -22px rgba(11,37,69,0.5);
+    z-index:2;
+  }
+  .profile-photo-frame img{
+    width:100%;height:100%;display:block;
+    object-fit:cover;object-position:center 28%;
+    border-radius:50%;border:5px solid var(--paper);
+    background:var(--paper);
+  }
+  .diagram-card{
+    position:absolute;
+    background:var(--white);
+    border:1px solid rgba(11,37,69,0.12);
+    border-radius:4px;
+    padding:10px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;color:var(--ink-soft);
+    box-shadow:0 10px 30px -15px rgba(11,37,69,0.25);
+    z-index:3;
+  }
+  .diagram-card .val{
+    font-size:1.3rem;color:var(--ink);font-weight:600;display:block;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .diagram-card.c1{top:4%;right:6%;animation:floaty 6s ease-in-out infinite;}
+  .diagram-card.c2{bottom:14%;left:0%;animation:floaty 7s ease-in-out infinite reverse;}
+  .diagram-card.c3{bottom:38%;right:0%;animation:floaty 5.5s ease-in-out infinite;}
+
+  @keyframes floaty{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+  }
+
+  /* ===== Section title pattern ===== */
+  .section-head{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:48px;
+  }
+  .section-head .idx{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent);
+    border:1px solid var(--accent);padding:3px 9px;border-radius:3px;
+  }
+  .section-head h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:600;}
+  .section-head .line{flex:1;height:1px;background:rgba(11,37,69,0.12);}
+
+  section.block{padding:110px 0;}
+  .reveal{
+    opacity:0;transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start;
+  }
+  .about-grid p{color:var(--ink-soft);margin-bottom:18px;font-size:1.02rem;}
+  .about-grid p strong{color:var(--ink);}
+  .stat-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:rgba(11,37,69,0.12);
+    border:1px solid rgba(11,37,69,0.12);
+  }
+  .stat{background:var(--white);padding:26px 22px;}
+  .stat .num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:2.1rem;color:var(--ink);display:block;line-height:1;
+  }
+  .stat .num span{color:var(--accent);}
+  .stat .lbl{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+    color:var(--ink-soft);letter-spacing:0.05em;text-transform:uppercase;
+    margin-top:8px;display:block;
+  }
+
+  /* ===== Process / Experience timeline ===== */
+  .timeline{position:relative;}
+  .timeline::before{
+    content:'';position:absolute;left:18px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(to bottom, var(--accent), rgba(11,37,69,0.12));
+  }
+  .tl-item{
+    position:relative;padding:0 0 56px 64px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';position:absolute;left:9px;top:6px;width:20px;height:20px;
+    border-radius:50%;background:var(--paper);
+    border:2px solid var(--accent);
+  }
+  .tl-item::after{
+    content:'';position:absolute;left:15px;top:12px;width:8px;height:8px;
+    border-radius:50%;background:var(--accent);
+  }
+  .tl-meta{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;margin-bottom:6px;
+  }
+  .tl-meta h3{font-size:1.25rem;font-weight:600;}
+  .tl-meta .tl-date{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    color:var(--accent);background:var(--accent-soft);
+    padding:3px 10px;border-radius:3px;
+  }
+  .tl-org{color:var(--ink-soft);font-size:0.92rem;margin-bottom:14px;font-weight:500;}
+  .tl-item ul{
+    list-style:none;display:grid;gap:10px;
+  }
+  .tl-item li{
+    color:var(--ink-soft);font-size:0.96rem;padding-left:22px;position:relative;
+  }
+  .tl-item li::before{
+    content:'';position:absolute;left:0;top:0.55em;width:10px;height:1px;
+    background:var(--accent);
+  }
+
+  /* ===== Skills ===== */
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(11,37,69,0.12);border:1px solid rgba(11,37,69,0.12);
+  }
+  .skill-card{background:var(--white);padding:32px 28px;}
+  .skill-card h3{
+    font-size:0.78rem;font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);
+    margin-bottom:18px;
+  }
+  .skill-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .skill-card li{
+    font-size:0.95rem;color:var(--ink);display:flex;align-items:center;gap:10px;
+  }
+  .skill-card li::before{
+    content:'';width:6px;height:6px;background:var(--ink);
+    transform:rotate(45deg);flex-shrink:0;
+  }
+  @media(max-width:860px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== Languages + Strengths ===== */
+  .secondary-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;}
+  .lang-card{
+    background:var(--ink);color:var(--white);padding:36px;border-radius:4px;
+  }
+  .lang-card h3{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;
+  }
+  .lang-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .lang-row:last-child{margin-bottom:0;}
+  .lang-row .name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;}
+  .lang-row .level{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);}
+  .lang-bar{height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin-top:8px;overflow:hidden;}
+  .lang-bar i{display:block;height:100%;background:var(--accent);border-radius:2px;}
+
+  .strengths-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .strength{
+    background:var(--white);border:1px solid rgba(11,37,69,0.1);
+    padding:22px;border-radius:4px;font-size:0.95rem;
+    transition:border-color 0.2s, transform 0.2s;
+  }
+  .strength:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .strength b{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:4px;}
+  .strength.full{grid-column:1/-1;}
+  @media(max-width:760px){
+    .secondary-grid{grid-template-columns:1fr;}
+    .strengths-list{grid-template-columns:1fr;}
+  }
+
+  /* ===== Contact ===== */
+  .contact{
+    background:var(--ink);color:var(--white);
+    border-radius:4px;padding:64px;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .contact::before{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 85% 20%, rgba(19,196,217,0.18), transparent 50%);
+  }
+  .contact h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px;position:relative;}
+  .contact p{color:rgba(255,255,255,0.65);max-width:420px;position:relative;}
+  .contact-links{display:flex;flex-direction:column;gap:18px;position:relative;}
+  .contact-link{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.15);
+    text-decoration:none;color:var(--white);
+    font-family:'Space Grotesk',sans-serif;font-weight:500;
+    transition:padding-left 0.25s, color 0.25s;
+  }
+  .contact-link:hover{padding-left:10px;color:var(--accent);}
+  .contact-link .mono{font-size:0.78rem;color:var(--accent);}
+  @media(max-width:760px){
+    .contact{grid-template-columns:1fr;padding:40px 24px;}
+  }
+
+  footer{
+    padding:36px 0;text-align:center;
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;
+    color:var(--ink-soft);
+  }
+
+  /* ===== Responsive ===== */
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-diagram{order:-1;max-width:340px;margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .nav ul{display:none;}
+  }
+  @media(max-width:540px){
+    section.block{padding:72px 0;}
+    .skills-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr;}
+    .contact{padding:32px 20px;}
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .eyebrow,.hero h1,.hero p.lead,.hero-cta,.hero-diagram{opacity:1;}
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <nav class="nav">
+    <div class="logo">NBF <span class="tag">BME</span></div>
+    <ul>
+      <li><a href="#about">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Biomedical Engineering · Manufacturing</p>
+        <h1>Natalia Barrantes <span>Figueroa</span></h1>
+        <p class="lead">
+          Biomedical engineering with professional experience in manufacturing engineering
+          within the medical device industry. Focused on continuous improvement, equipment
+          validation, and technical documentation in highly regulated environments.
+        </p>
+        <div class="hero-cta">
+          <a href="#experience" class="btn btn-primary">View Experience</a>
+          <a href="mailto:n.barrantees@gmail.com" class="btn btn-secondary">Contact</a>
+          <a href="CV_Natalia_Barrantes_Figueroa.pdf" class="btn btn-secondary" target="_blank">Download CV</a>
+        </div>
+      </div>
+
+      <div class="hero-diagram" aria-hidden="true">
+        <div class="profile-photo-frame"><img src="profile-photo.jpeg" alt="Natalia Barrantes Figueroa professional profile photo"></div>
+        <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(11,37,69,0.06)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="420" fill="url(#grid)"/>
+          <!-- Process flow path -->
+          <path d="M60 60 L60 180 L200 180 L200 300 L340 300 L340 380"
+                fill="none" stroke="#13C4D9" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="60" cy="60" r="7" fill="#0B2545"/>
+          <circle cx="200" cy="180" r="7" fill="#0B2545"/>
+          <circle cx="340" cy="300" r="7" fill="#13C4D9"/>
+          <circle cx="340" cy="380" r="7" fill="#0B2545"/>
+          <!-- Center motif: tolerance circle / gear-ish ring -->
+          <circle cx="200" cy="180" r="60" fill="none" stroke="#0B2545" stroke-width="1.5" stroke-dasharray="2 6"/>
+          <circle cx="200" cy="180" r="34" fill="#0B2545"/>
+          <text x="200" y="185" text-anchor="middle" fill="#F4F6F8" font-family="JetBrains Mono" font-size="11">CIP</text>
+        </svg>
+
+        <div class="diagram-card c1">
+          Yield
+          <span class="val">98.2%</span>
+        </div>
+        <div class="diagram-card c2">
+          DMAIC · Cycle
+          <span class="val">R.C.A.</span>
+        </div>
+        <div class="diagram-card c3">
+          Equip. Validation
+          <span class="val">IQP / ES</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="idx">01</span>
+        <h2>Professional Profile</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="about-grid reveal">
+        <div>
+          <p>
+            <strong>Biomedical Engineering</strong> professional with direct experience in
+            manufacturing engineering within the medical device industry. I support continuous
+            improvement initiatives, equipment validation, engineering documentation, process
+            analysis, and cross-functional manufacturing operations in highly regulated environments.
+          </p>
+          <p>
+            Analytical and problem-solving skills, with knowledge of process optimization
+            methodologies such as <strong>DMAIC</strong>, technical documentation management,
+            performance metrics, and production support activities. Recognized for adaptability,
+            teamwork, organization, and effective communication in dynamic engineering environments.
+          </p>
+          <p>
+            📍 Heredia, Costa Rica &nbsp;·&nbsp; 🎓 Expected graduation: August 2026
+          </p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="num">2025<span>–</span></span>
+            <span class="lbl">Intern · Abbott Medical</span>
+          </div>
+          <div class="stat">
+            <span class="num">DMAIC</span>
+            <span class="lbl">Continuous process improvement</span>
+          </div>
+          <div class="stat">
+            <span class="num">B2<span>+</span></span>
+            <span class="lbl">Professional English</span>
+          </div>
+          <div class="stat">
+            <span class="num">3<span>x</span></span>
+            <span class="lbl">IQP · ES · IQR docs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block" id="experience" style="background:var(--paper-alt);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="idx">02</span>
+        <h2>Professional Experience</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-meta">
+            <h3>Intern – Manufacturing Engineering</h3>
+            <span class="tl-date">Aug 2025 — Present</span>
+          </div>
+          <div class="tl-org">Abbott Medical · Coyol, Alajuela</div>
+          <ul>
+            <li>Analysis of manufacturing performance indicators (Yield, Scrap, Efficiency) to identify trends and improvement opportunities.</li>
+            <li>Support for continuous improvement initiatives alongside manufacturing engineers.</li>
+            <li>Leadership of projects focused on CIP improvements, with measurable operational results.</li>
+            <li>Application of the DMAIC methodology for root cause analysis and implementation of corrective actions.</li>
+            <li>Execution of validation activities for manufacturing and laboratory equipment, including microscopes and incubators.</li>
+            <li>Creation and updating of Maintenance Procedures (MPs) and engineering documentation.</li>
+            <li>Development and execution of qualification documentation (IQPs, ESs, IQRs).</li>
+            <li>Management and follow-up of Engineering Orders to ensure timely execution.</li>
+            <li>Operational training for direct labor personnel in coordination with supervisors.</li>
+            <li>Support in activities related to CO and general engineering operations.</li>
+            <li>Preparation of technical reports and production data summaries for cross-functional alignment.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-meta">
+            <h3>University Community Service</h3>
+            <span class="tl-date">Sep 2024 — Dec 2024</span>
+          </div>
+          <div class="tl-org">Hospital San Vicente de Paúl · Heredia</div>
+          <ul>
+            <li>Support in administrative and hospital user service processes.</li>
+            <li>Assistance with operational tasks focused on improving service quality.</li>
+            <li>Exposure to healthcare operations and institutional workflows.</li>
+            <li>Strengthening of communication, teamwork, and problem-solving skills in a clinical environment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + SKILLS -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="idx">03</span>
+        <h2>Education and Technical Skills</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="reveal" style="margin-bottom:48px;">
+        <div class="tl-org" style="font-size:1rem;">
+          <strong style="color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:1.15rem;">
+            Bachelor’s Degree in Biomedical Engineering
+          </strong><br>
+          Latin American University of Science and Technology (ULACIT) — San José, Costa Rica<br>
+          2023 – Present &nbsp;·&nbsp; Expected graduation: August 2026
+        </div>
+      </div>
+
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <h3>Software</h3>
+          <ul>
+            <li>Windchill</li>
+            <li>Infor</li>
+            <li>Fusion 360</li>
+            <li>AutoCAD</li>
+            <li>Microsoft Office Suite</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Engineering &amp; Manufacturing</h3>
+          <ul>
+            <li>Equipment validation</li>
+            <li>Engineering and quality documentation</li>
+            <li>Process improvement</li>
+            <li>DMAIC methodology</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Analysis &amp; Support</h3>
+          <ul>
+            <li>Root cause analysis</li>
+            <li>Manufacturing support</li>
+            <li>Process performance analysis</li>
+            <li>Qualification documentation (IQP, ES, IQR)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES + STRENGTHS -->
+  <section class="block" style="background:var(--paper-alt);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="idx">04</span>
+        <h2>Languages and Strengths</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="secondary-grid reveal">
+        <div class="lang-card">
+          <h3>Languages</h3>
+          <div class="lang-row">
+            <span class="name">Spanish</span>
+            <span class="level">Native</span>
+          </div>
+          <div class="lang-bar"><i style="width:100%;"></i></div>
+
+          <div class="lang-row" style="margin-top:24px;">
+            <span class="name">English</span>
+            <span class="level">B2+</span>
+          </div>
+          <div class="lang-bar"><i style="width:75%;"></i></div>
+        </div>
+
+        <div class="strengths-list">
+          <div class="strength">
+            <b>Effective communication</b>
+            Clear communication of technical information across departments.
+          </div>
+          <div class="strength">
+            <b>Critical thinking</b>
+            Structured analysis for problem-solving.
+          </div>
+          <div class="strength">
+            <b>Teamwork</b>
+            Smooth collaboration in multidisciplinary environments.
+          </div>
+          <div class="strength">
+            <b>Adaptability</b>
+            Continuous learning when facing new technical challenges.
+          </div>
+          <div class="strength full">
+            <b>Organization and accountability</b>
+            Rigorous management of technical documentation, follow-up on Engineering Orders,
+            and commitment to deadlines in regulated environments.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <h2>Let’s Connect</h2>
+          <p>
+            Available for opportunities in manufacturing engineering, quality, and
+            medical devices. Feel free to contact me directly.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:n.barrantees@gmail.com">
+            Email <span class="mono">n.barrantees@gmail.com</span>
+          </a>
+          <a class="contact-link" href="tel:+50689113180">
+            Phone <span class="mono">+506 8911-3180</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/natalia-barrantes-figueroa-46b88329a/" target="_blank">
+            LinkedIn <span class="mono">Profile</span>
+          </a>
+          <a class="contact-link" href="#about">
+            Location <span class="mono">Heredia, CR</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Natalia Barrantes Figueroa — Biomedical Engineering Portfolio
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
